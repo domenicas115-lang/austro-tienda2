@@ -1,46 +1,22 @@
-# Astro Starter Kit: Basics
+# Tienda Austro — Catálogo Artesanal
 
-```sh
-npm create astro@latest -- --template basics
-```
+Sitio web desarrollado con **Astro** para exhibir productos artesanales del Austro ecuatoriano, incluyendo catálogo con ilustraciones SVG personalizadas, página informativa y componentes reutilizables.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Estructura del proyecto
 
-## 🚀 Project Structure
+- `docs/analisis-semana8.pdf`: Análisis de layout en 5 zonas (Header, Menú, Grilla de productos, Tarjeta de producto y Footer) comparando Zara y De Prati.
+- `src/components/Navbar.astro`: Barra de navegación con estado activo entre páginas.
+- `src/components/ProductoCard.astro`: Tarjeta de producto con ilustraciones SVG a medida por categoría/tipo.
+- `src/components/Beneficio.astro`: Componente reutilizable con props (`icono`, `titulo`, `texto`) empleado en la sección Nosotros.
+- `src/components/Footer.astro`: Pie de página del sitio.
+- `src/layouts/Layout.astro`: Plantilla base compartida.
+- `src/pages/index.astro`: Página principal con el catálogo de productos.
+- `src/pages/nosotros.astro`: Página sobre la tienda con tres instancias del componente `Beneficio`.
 
-Inside of your Astro project, you'll see the following folders and files:
+## Comandos principales
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+```bash
+npm install      
+npm run dev      
+npm run build    
+npm run preview  

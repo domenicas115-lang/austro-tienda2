@@ -1,0 +1,72 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Beneficio from '../components/Beneficio.astro';
+---
+
+<Layout titulo="Tienda Austro | Nosotros" paginaActiva="nosotros">
+  <section class="nosotros">
+    <div class="encabezado">
+      <h1>Sobre Tienda Austro</h1>
+      <p>
+        Celebramos el trabajo artesanal del Austro ecuatoriano conectando talleres
+        locales con piezas auténticas, hechas a mano y con identidad propia.
+      </p>
+    </div>
+
+    <div class="beneficios-grid">
+      <Beneficio
+        icono="🧶"
+        titulo="Elaboración artesanal"
+        texto="Cada pieza es trabajada a mano por artesanos y talleres locales cuidando cada detalle."
+      />
+      <Beneficio
+        icono="🌿"
+        titulo="Materiales locales"
+        texto="Priorizamos fibras, arcillas, metales y tintes ligados a la tradición de nuestra región."
+      />
+      <Beneficio
+        icono="🤝"
+        titulo="Comercio directo"
+        texto="Apoyamos el trabajo justo y sostenible de quienes mantienen vivas estas técnicas."
+      />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .nosotros {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 3.5rem;
+  }
+
+  .encabezado {
+    margin-bottom: 2rem;
+  }
+
+  .encabezado h1 {
+    margin: 0 0 0.5rem;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #5c2739;
+  }
+
+  .encabezado p {
+    margin: 0;
+    max-width: 65ch;
+    color: #6f555d;
+    line-height: 1.55;
+  }
+
+  .beneficios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  @media (max-width: 850px) {
+    .beneficios-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
