@@ -20,3 +20,7 @@ npm install
 npm run dev      
 npm run build    
 npm run preview  
+
+##Despliegue 
+https://austro-tienda2.vercel.app
+
