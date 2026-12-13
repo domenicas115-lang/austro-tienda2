@@ -1,127 +1,63 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ProductoCard from '../components/ProductoCard.astro';
-
-const productos = [
-  {
-    nombre: 'Sombrero de paja toquilla',
-    categoria: 'Sombreros',
-    descripcion: 'Tejido a mano en Sígsig. Fresco, liviano y enrollable.',
-    precio: '$45.00',
-    colorFondo: '#f4e3c3',
-    tipo: 'sombrero',
-  },
-  {
-    nombre: 'Jarrón de cerámica',
-    categoria: 'Cerámica',
-    descripcion: 'Cerámica esmaltada con motivos cañaris, hecha en Cuenca.',
-    precio: '$28.50',
-    colorFondo: '#e3ece9',
-    tipo: 'jarron',
-  },
-  {
-    nombre: 'Aretes de filigrana',
-    categoria: 'Joyeria',
-    descripcion: 'Plata 950 trabajada hilo por hilo en Chordeleg.',
-    precio: '$35.00',
-    colorFondo: '#ece5ef',
-    tipo: 'aretes',
-  },
-  {
-    nombre: 'Macana de Gualaceo',
-    categoria: 'Textiles',
-    descripcion: 'Chal tejido con la técnica ancestral del ikat.',
-    precio: '$60.00',
-    colorFondo: '#f7e5dc',
-    tipo: 'macana',
-  },
-  {
-    nombre: 'Taza de barro',
-    categoria: 'Cerámica',
-    descripcion: 'Ideal para el café de la mañana o un agua de pítimas.',
-    precio: '$8.75',
-    colorFondo: '#f5e4c6',
-    tipo: 'taza',
-  },
-
-  {
-      nombre: 'Bolso de paja',
-      categoria: 'Accesorios',
-      descripcion: 'Bolso tejido, resistente y perfecto para el mercado.',
-      precio: '$22.00',
-      colorFondo: '#e6ede2',
-      tipo: 'bolso',
-    },
-    {
-      nombre: 'Chal de lana de oveja',
-      categoria: 'Textiles',
-      descripcion: 'Tejido a telar tradicional con tintes naturales del Austro.',
-      precio: '$32.00',
-      colorFondo: '#f9e4ec',
-      tipo: 'chal',
-    },
-    {
-      nombre: 'Cartera bordada a mano',
-      categoria: 'Textiles',
-      descripcion: 'Bordado artesanal con motivos florales en algodón resistente.',
-      precio: '$24.50',
-      colorFondo: '#fceef3',
-      tipo: 'cartera',
-    },
-    {
-      nombre: 'Poncho de alpaca',
-      categoria: 'Textiles',
-      descripcion: 'Suave y abrigado, ideal para el clima frío de la sierra.',
-      precio: '$58.00',
-      colorFondo: '#f5dce6',
-      tipo: 'poncho',
-    },
-  ];
+import Artesanos from '../components/secciones/Artesanos.astro';
 ---
 
-<Layout titulo="Tienda Austro | Catálogo" paginaActiva="inicio">
-  <section class="catalogo">
-    <div class="encabezado">
-      <h1>Catálogo</h1>
-      <p>Mostrando {productos.length} productos</p>
-    </div>
-
-    <div class="grid">
-      {productos.map((producto) => (
-        <ProductoCard producto={producto} />
-      ))}
+<Layout titulo="Tienda Austro | Inicio" paginaActiva="inicio">
+  <section class="bienvenida">
+    <div class="bienvenida-contenedor">
+      <h1>Artesanía auténtica del Austro ecuatoriano</h1>
+      <p>
+        Descubre piezas elaboradas a mano por maestros artesanos de Cuenca, Gualaceo,
+        Chordeleg y Sígsig.
+      </p>
+      <a href="/productos" class="btn-catalogo">Ver productos</a>
     </div>
   </section>
+
+  <Artesanos />
 </Layout>
 
 <style>
-  .catalogo {
+  .bienvenida {
     max-width: 1100px;
     margin: 0 auto;
-    padding: 2rem 1.5rem 1rem;
+    padding: 3rem 1.5rem 1.5rem;
   }
 
-  .encabezado h1 {
-    margin: 0;
+  .bienvenida-contenedor {
+    background-color: #ffffff;
+    border: 1px solid #eadfd5;
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+  }
+
+  .bienvenida h1 {
+    margin: 0 0 0.75rem;
     font-size: 2rem;
     font-weight: 800;
+    color: #2b231d;
   }
 
-  .encabezado p {
-    margin: 0.3rem 0 1.75rem;
+  .bienvenida p {
+    max-width: 620px;
+    margin: 0 auto 1.5rem;
     color: #6f655d;
-    font-size: 0.95rem;
+    line-height: 1.6;
   }
 
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
+  .btn-catalogo {
+    display: inline-block;
+    background-color: #c24b2c;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
   }
 
-  @media (max-width: 850px) {
-    .grid {
-      grid-template-columns: 1fr;
-    }
+  .btn-catalogo:hover {
+    background-color: #a33b20;
   }
 </style>

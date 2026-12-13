@@ -1,0 +1,95 @@
+---
+const talleres = [
+  {
+    nombre: "Taller Barro y Fuego",
+    ciudad: "Cuenca",
+    especialidad: "Cerámica utilitaria y decorativa vidriada"
+  },
+  {
+    nombre: "Tejidos del Gualaceo",
+    ciudad: "Gualaceo",
+    especialidad: "Macanas y textiles tradicionales en telar de cintura"
+  },
+  {
+    nombre: "Filigrana Chordeleg",
+    ciudad: "Chordeleg",
+    especialidad: "Joyería artesanal en plata y oro tejida a mano"
+  }
+];
+---
+<section class="artesanos">
+  <div class="contenedor">
+    <h2>Nuestros artesanos</h2>
+    <p class="subtitulo">Conoce los talleres locales que dan vida a cada pieza de Tienda Austro.</p>
+
+    <div class="grid-artesanos">
+      {talleres.map((taller) => (
+        <article class="tarjeta-artesano">
+          <span class="ciudad">{taller.ciudad}</span>
+          <h3>{taller.nombre}</h3>
+          <p>{taller.especialidad}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .artesanos {
+    padding: 3rem 1.5rem;
+    background-color: #fff8fa;
+  }
+
+  .contenedor {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  h2 {
+    text-align: center;
+    color: #9d174d;
+    margin-bottom: 0.5rem;
+  }
+
+  .subtitulo {
+    text-align: center;
+    color: #555;
+    margin-bottom: 2rem;
+  }
+
+  .grid-artesanos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .tarjeta-artesano {
+    background: #ffffff;
+    border: 1px solid #fBCFE8;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(157, 23, 77, 0.06);
+  }
+
+  .ciudad {
+    display: inline-block;
+    background-color: #fce7f3;
+    color: #be185d;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 0.75rem;
+  }
+
+  .tarjeta-artesano h3 {
+    margin: 0 0 0.5rem 0;
+    color: #1f2937;
+  }
+
+  .tarjeta-artesano p {
+    margin: 0;
+    color: #4b5563;
+    line-height: 1.5;
+  }
+</style>

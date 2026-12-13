@@ -1,0 +1,239 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout titulo="Tienda Austro | Contacto" paginaActiva="contacto">
+  <div class="pagina-contacto">
+    <div class="grid-contacto">
+
+      <section class="area-formulario">
+        <h2>Escríbenos</h2>
+        <p>¿Buscas una pieza personalizada o tienes dudas sobre tu pedido? Envíanos un mensaje.</p>
+
+        <form class="formulario-contacto">
+          <div class="campo">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required />
+          </div>
+
+          <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" name="correo" placeholder="tucorreo@ejemplo.com" required />
+          </div>
+
+          <div class="campo">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escribe tu consulta aquí..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-enviar">Enviar mensaje</button>
+        </form>
+      </section>
+
+      <section class="area-faq">
+        <h2>Preguntas frecuentes</h2>
+
+        <details class="item-faq" open>
+          <summary>¿Hacen envíos a todo el país?</summary>
+          <p>Sí, enviamos a todo el Ecuador con empaque protector para piezas artesanales.</p>
+        </details>
+
+        <details class="item-faq">
+          <summary>¿Puedo pedir piezas personalizadas?</summary>
+          <p>Sí, coordinamos pedidos especiales directamente con nuestros talleres artesanales.</p>
+        </details>
+
+        <details class="item-faq">
+          <summary>¿Qué medios de pago aceptan?</summary>
+          <p>Aceptamos transferencias bancarias, depósitos y pagos en nuestro local.</p>
+        </details>
+      </section>
+
+      <aside class="area-lateral">
+        <h3>Información de contacto</h3>
+
+        <div class="bloque-info">
+          <strong>Horario</strong>
+          <p>Lunes a viernes: 09:00 – 18:00<br />Sábados: 09:30 – 14:00</p>
+        </div>
+
+        <div class="bloque-info">
+          <strong>Ubicación</strong>
+          <p>Centro Histórico, Cuenca, Ecuador</p>
+        </div>
+
+        <div class="bloque-info">
+          <strong>Redes sociales</strong>
+          <ul>
+            <li>Instagram: @tiendaaustro.ec</li>
+            <li>Facebook: Tienda Austro</li>
+            <li>WhatsApp: +593 99 000 0000</li>
+          </ul>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .pagina-contacto {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .grid-contacto {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-areas:
+      "formulario lateral"
+      "faq lateral";
+    gap: 1.75rem;
+    align-items: start;
+    width: 100%;
+  }
+
+  .area-formulario {
+    grid-area: formulario;
+    background: #ffffff;
+    border: 1px solid #fbcfe8;
+    border-radius: 12px;
+    padding: 1.5rem;
+    min-width: 0;
+  }
+
+  .area-faq {
+    grid-area: faq;
+    background: #ffffff;
+    border: 1px solid #fbcfe8;
+    border-radius: 12px;
+    padding: 1.5rem;
+    min-width: 0;
+  }
+
+  .area-lateral {
+    grid-area: lateral;
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    border-radius: 12px;
+    padding: 1.5rem;
+    min-width: 0;
+  }
+
+  h2, h3 {
+    margin-top: 0;
+    color: #9d174d;
+  }
+
+  .formulario-contacto {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .campo label {
+    font-weight: 600;
+    color: #374151;
+  }
+
+  .campo input,
+  .campo textarea {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid #f9a8d4;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+  }
+
+  .btn-enviar {
+    background-color: #db2777;
+    color: #ffffff;
+    border: none;
+    padding: 0.8rem 1.4rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    align-self: flex-start;
+  }
+
+  .btn-enviar:hover {
+    background-color: #be185d;
+  }
+
+  .item-faq {
+    border-bottom: 1px solid #fce7f3;
+    padding: 0.8rem 0;
+  }
+
+  .item-faq:last-child {
+    border-bottom: none;
+  }
+
+  .item-faq summary {
+    font-weight: 600;
+    color: #1f2937;
+    cursor: pointer;
+  }
+
+  .item-faq p {
+    margin: 0.5rem 0 0;
+    color: #4b5563;
+    line-height: 1.5;
+  }
+
+  .bloque-info {
+    margin-bottom: 1.15rem;
+  }
+
+  .bloque-info:last-child {
+    margin-bottom: 0;
+  }
+
+  .bloque-info strong {
+    display: block;
+    color: #be185d;
+    margin-bottom: 0.25rem;
+  }
+
+  .bloque-info p,
+  .bloque-info ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: #374151;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 768px) {
+    .pagina-contacto {
+      padding: 1.25rem 1rem;
+      overflow-x: clip;
+    }
+
+    .grid-contacto {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "formulario"
+        "faq"
+        "lateral";
+      gap: 1.25rem;
+    }
+
+    .btn-enviar {
+      width: 100%;
+    }
+  }
+</style>
