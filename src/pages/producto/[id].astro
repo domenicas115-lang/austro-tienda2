@@ -5,15 +5,16 @@ import { productos } from "../../data/catalogo.js";
 
 export function getStaticPaths() {
   return productos.map((producto) => ({
-    params: { id: producto.id },
+    params: { id: String(producto.id) },
     props: { producto },
   }));
 }
 
 const { producto } = Astro.props;
+const imagenSrc = producto.imagen || producto.foto || producto.img || "";
 ---
 
-<Layout title={`${producto.nombre} | Tienda Austro`}>
+<Layout titulo={`${producto.nombre} | Tienda Austro`} paginaActiva="productos">
   <main class="contenedor">
     <Migas
       items={[
@@ -24,18 +25,89 @@ const { producto } = Astro.props;
     />
 
     <h1>{producto.nombre}</h1>
+
+    {imagenSrc && (
+      <img
+        src={imagenSrc}
+        alt={producto.nombre}
+        class="foto-producto"
+      />
+    )}
+
     <p><strong>Precio:</strong> ${Number(producto.precio).toFixed(2)}</p>
     <p>{producto.descripcion}</p>
-    <p>
+
+    <button
+      type="button"
+      class="btn-agregar"
+      data-agregar
+      data-id={String(producto.id)}
+      data-nombre={producto.nombre}
+      data-precio={Number(producto.precio)}
+      data-imagen={imagenSrc}
+    >
+      Agregar
+    </button>
+
+    <p class="enlace-artesano">
       <a href={`/artesano/${producto.artesanoSlug}`}>Ver artesano de esta pieza</a>
     </p>
   </main>
 </Layout>
+
+<script is:inline>
+  document.querySelectorAll("[data-agregar]").forEach((boton) => {
+    if (boton.dataset.bound === "true") return;
+    boton.dataset.bound = "true";
+
+    boton.addEventListener("click", async () => {
+      const { agregarAlCarrito } = await import("/carrito.js");
+      const producto = {
+        id: boton.dataset.id,
+        nombre: boton.dataset.nombre,
+        precio: Number(boton.dataset.precio),
+        imagen: boton.dataset.imagen,
+      };
+
+      agregarAlCarrito(producto, 1);
+
+      const textoOriginal = boton.textContent;
+      boton.textContent = "Agregado ✓";
+      setTimeout(() => {
+        boton.textContent = textoOriginal;
+      }, 1200);
+    });
+  });
+</script>
 
 <style>
   .contenedor {
     max-width: 960px;
     margin: 0 auto;
     padding: 2rem 1rem;
+  }
+  .foto-producto {
+    max-width: 420px;
+    width: 100%;
+    height: auto;
+    border-radius: 0.75rem;
+    margin: 1rem 0;
+    display: block;
+  }
+  .btn-agregar {
+    margin-top: 0.75rem;
+    padding: 0.7rem 1.3rem;
+    border: none;
+    border-radius: 0.5rem;
+    background-color: #2b231d;
+    color: #fbf7f2;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-agregar:hover {
+    opacity: 0.9;
+  }
+  .enlace-artesano {
+    margin-top: 1.25rem;
   }
 </style>
