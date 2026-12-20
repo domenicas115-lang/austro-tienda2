@@ -1,0 +1,145 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout titulo="Carrito | Tienda Austro" paginaActiva="carrito">
+  <main class="contenedor">
+    <h1>Tu carrito</h1>
+    <div id="carrito-contenido"></div>
+
+    <div class="acciones" id="carrito-acciones" style="display:none;">
+      <p class="total"><strong>Total:</strong> $<span id="carrito-total">0.00</span></p>
+      <button type="button" id="vaciar-carrito" class="btn-secundario">Vaciar carrito</button>
+      <a href="/productos" class="btn-principal">Seguir comprando</a>
+    </div>
+  </main>
+</Layout>
+
+<script is:inline>
+  (() => {
+    const clave = "tienda_austro_carrito";
+    const contenedor = document.getElementById("carrito-contenido");
+    const acciones = document.getElementById("carrito-acciones");
+    const totalEl = document.getElementById("carrito-total");
+    const btnVaciar = document.getElementById("vaciar-carrito");
+
+    const leer = () => {
+      try {
+        return JSON.parse(localStorage.getItem(clave)) || [];
+      } catch {
+        return [];
+      }
+    };
+
+    const guardar = (items) => {
+      localStorage.setItem(clave, JSON.stringify(items));
+      window.dispatchEvent(new CustomEvent("carrito:actualizado", { detail: items }));
+      render();
+    };
+
+    const render = () => {
+      const items = leer();
+      if (!items.length) {
+        acciones.style.display = "none";
+        contenedor.innerHTML =
+          '<p>Tu carrito está vacío.</p><p><a href="/productos">Explorar productos</a></p>';
+        return;
+      }
+
+      acciones.style.display = "flex";
+      let total = 0;
+
+      contenedor.innerHTML = items
+        .map((item, idx) => {
+          const precio = Number(item.precio) || 0;
+          const cant = Number(item.cantidad) || 1;
+          const subtotal = precio * cant;
+          total += subtotal;
+
+          return `
+            <article class="item-carrito">
+              <div>
+                <strong>${item.nombre}</strong>
+                <p>$${precio.toFixed(2)} c/u</p>
+              </div>
+              <div class="controles">
+                <button type="button" data-accion="restar" data-idx="${idx}">-</button>
+                <span>${cant}</span>
+                <button type="button" data-accion="sumar" data-idx="${idx}">+</button>
+                <button type="button" data-accion="eliminar" data-idx="${idx}">Quitar</button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      totalEl.textContent = total.toFixed(2);
+    };
+
+    contenedor?.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-accion]");
+      if (!btn) return;
+      const idx = Number(btn.dataset.idx);
+      const items = leer();
+      if (!items[idx]) return;
+
+      if (btn.dataset.accion === "sumar") items[idx].cantidad += 1;
+      if (btn.dataset.accion === "restar") {
+        items[idx].cantidad -= 1;
+        if (items[idx].cantidad <= 0) items.splice(idx, 1);
+      }
+      if (btn.dataset.accion === "eliminar") items.splice(idx, 1);
+      guardar(items);
+    });
+
+    btnVaciar?.addEventListener("click", () => guardar([]));
+
+    render();
+    window.addEventListener("carrito:actualizado", render);
+  })();
+</script>
+
+<style>
+  .contenedor {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+  .item-carrito {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid #e5ddd5;
+  }
+  .controles {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .acciones {
+    margin-top: 1.5rem;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .btn-principal,
+  .btn-secundario {
+    padding: 0.65rem 1.1rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .btn-principal {
+    background: #2b231d;
+    color: #fbf7f2;
+  }
+  .btn-secundario {
+    background: #e7ddd4;
+    color: #2b231d;
+  }
+</style>
