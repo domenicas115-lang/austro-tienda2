@@ -1,0 +1,29 @@
+---
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+const { items = [] } = Astro.props as { items: Crumb[] };
+---
+
+<nav aria-label="Migas de pan" class="migas">
+  {items.map((item, index) => (
+    <>
+      {item.href ? <a href={item.href}>{item.label}</a> : <span>{item.label}</span>}
+      {index < items.length - 1 && <span aria-hidden="true"> / </span>}
+    </>
+  ))}
+</nav>
+
+<style>
+  .migas {
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    color: #5a2a3c;
+  }
+  .migas a {
+    color: #c9184a;
+    text-decoration: none;
+  }
+</style>

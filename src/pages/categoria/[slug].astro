@@ -1,0 +1,48 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Migas from "../../components/Migas.astro";
+import ProductoCard from "../../components/ProductoCard.astro";
+import { categorias, productos } from "../../data/catalogo.js";
+
+export function getStaticPaths() {
+  return categorias.map((cat) => ({
+    params: { slug: cat.slug },
+    props: { categoria: cat },
+  }));
+}
+
+const { categoria } = Astro.props;
+const filtrados = productos.filter((p) => p.categoriaSlug === categoria.slug);
+---
+
+<Layout titulo={`${categoria.nombre} | Tienda Austro`} paginaActiva="productos">
+  <main class="contenedor">
+    <Migas
+      items={[
+        { label: "Inicio", href: "/" },
+        { label: "Productos", href: "/productos" },
+        { label: categoria.nombre },
+      ]}
+    />
+
+    <h1>Categoría: {categoria.nombre}</h1>
+    <div class="grid">
+      {filtrados.map((producto) => (
+        <ProductoCard producto={producto} />
+      ))}
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .contenedor {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+</style>

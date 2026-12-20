@@ -1,0 +1,47 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { categorias, artesanos, productos } from "../data/catalogo.js";
+---
+
+<Layout title="Mapa del sitio | Tienda Austro">
+  <main class="contenedor">
+    <h1>Mapa del sitio</h1>
+
+    <h2>Páginas principales</h2>
+    <ul>
+      <li><a href="/">Inicio</a></li>
+      <li><a href="/productos">Productos</a></li>
+      <li><a href="/nosotros">Nosotros</a></li>
+      <li><a href="/contacto">Contacto</a></li>
+    </ul>
+
+    <h2>Categorías</h2>
+    <ul>
+      {categorias.map((c) => (
+        <li><a href={`/categoria/${c.slug}`}>{c.nombre}</a></li>
+      ))}
+    </ul>
+
+    <h2>Artesanos</h2>
+    <ul>
+      {artesanos.map((a) => (
+        <li><a href={`/artesano/${a.slug}`}>{a.nombre}</a></li>
+      ))}
+    </ul>
+
+    <h2>Productos</h2>
+    <ul>
+      {productos.map((p) => (
+        <li><a href={`/producto/${p.id}`}>{p.nombre}</a></li>
+      ))}
+    </ul>
+  </main>
+</Layout>
+
+<style>
+  .contenedor {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+</style>

@@ -1,0 +1,41 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Migas from "../../components/Migas.astro";
+import { productos } from "../../data/catalogo.js";
+
+export function getStaticPaths() {
+  return productos.map((producto) => ({
+    params: { id: producto.id },
+    props: { producto },
+  }));
+}
+
+const { producto } = Astro.props;
+---
+
+<Layout title={`${producto.nombre} | Tienda Austro`}>
+  <main class="contenedor">
+    <Migas
+      items={[
+        { label: "Inicio", href: "/" },
+        { label: producto.categoriaNombre, href: `/categoria/${producto.categoriaSlug}` },
+        { label: producto.nombre },
+      ]}
+    />
+
+    <h1>{producto.nombre}</h1>
+    <p><strong>Precio:</strong> ${Number(producto.precio).toFixed(2)}</p>
+    <p>{producto.descripcion}</p>
+    <p>
+      <a href={`/artesano/${producto.artesanoSlug}`}>Ver artesano de esta pieza</a>
+    </p>
+  </main>
+</Layout>
+
+<style>
+  .contenedor {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+</style>
