@@ -56,27 +56,44 @@ const imagenSrc = producto.imagen || producto.foto || producto.img || "";
 </Layout>
 
 <script is:inline>
-  document.querySelectorAll("[data-agregar]").forEach((boton) => {
-    if (boton.dataset.bound === "true") return;
-    boton.dataset.bound = "true";
+  document.addEventListener("click", (event) => {
+    const boton = event.target.closest("[data-agregar]");
+    if (!boton) return;
 
-    boton.addEventListener("click", async () => {
-      const { agregarAlCarrito } = await import("/carrito.js");
-      const producto = {
-        id: boton.dataset.id,
-        nombre: boton.dataset.nombre,
-        precio: Number(boton.dataset.precio),
-        imagen: boton.dataset.imagen,
-      };
+    const clave = "tienda_austro_carrito";
+    let carrito = [];
+    try {
+      carrito = JSON.parse(localStorage.getItem(clave)) || [];
+    } catch {
+      carrito = [];
+    }
 
-      agregarAlCarrito(producto, 1);
+    const id = boton.dataset.id;
+    const producto = {
+      id,
+      nombre: boton.dataset.nombre,
+      precio: Number(boton.dataset.precio) || 0,
+      imagen: boton.dataset.imagen || "",
+      cantidad: 1,
+    };
 
-      const textoOriginal = boton.textContent;
-      boton.textContent = "Agregado ✓";
-      setTimeout(() => {
-        boton.textContent = textoOriginal;
-      }, 1200);
-    });
+    const idx = carrito.findIndex((item) => String(item.id) === String(id));
+    if (idx >= 0) {
+      carrito[idx].cantidad += 1;
+    } else {
+      carrito.push(producto);
+    }
+
+    localStorage.setItem(clave, JSON.stringify(carrito));
+    window.dispatchEvent(new CustomEvent("carrito:actualizado", { detail: carrito }));
+
+    const original = boton.dataset.originalText || boton.textContent;
+    boton.dataset.originalText = original;
+    boton.textContent = "Agregado ✓";
+    clearTimeout(boton._t);
+    boton._t = setTimeout(() => {
+      boton.textContent = original;
+    }, 1200);
   });
 </script>
 

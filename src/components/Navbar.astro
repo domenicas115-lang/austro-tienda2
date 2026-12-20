@@ -17,9 +17,40 @@ const { paginaActiva = "productos" } = Astro.props;
       <a href="/" class={paginaActiva === "inicio" ? "activo" : ""}>Inicio</a>
       <a href="/productos" class={paginaActiva === "productos" ? "activo" : ""}>Productos</a>
       <a href="/contacto" class={paginaActiva === "contacto" ? "activo" : ""}>Contacto</a>
+      <a href="/carrito" class={paginaActiva === "carrito" ? "activo nav-carrito" : "nav-carrito"}>
+        Carrito (<span data-carrito-count>0</span>)
+      </a>
     </nav>
   </div>
 </header>
+
+<script is:inline>
+  (() => {
+    const clave = "tienda_austro_carrito";
+
+    const actualizarContador = () => {
+      let carrito = [];
+      try {
+        carrito = JSON.parse(localStorage.getItem(clave)) || [];
+      } catch {
+        carrito = [];
+      }
+
+      const total = carrito.reduce(
+        (sum, item) => sum + (Number(item.cantidad) || 0),
+        0
+      );
+
+      document.querySelectorAll("[data-carrito-count]").forEach((el) => {
+        el.textContent = String(total);
+      });
+    };
+
+    actualizarContador();
+    window.addEventListener("carrito:actualizado", actualizarContador);
+    window.addEventListener("storage", actualizarContador);
+  })();
+</script>
 
 <style>
   .navbar {
@@ -86,6 +117,10 @@ const { paginaActiva = "productos" } = Astro.props;
     background-color: #c24b2c;
     color: #ffffff;
     font-weight: 600;
+  }
+
+  .nav-carrito {
+    border: 1px solid rgba(255, 255, 255, 0.25);
   }
 
   @media (max-width: 650px) {
